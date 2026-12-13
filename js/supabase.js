@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    var TABLE = 'students';
+    var TABLE = 'students_nastya';
     var client = null;
     var els = {};
 
