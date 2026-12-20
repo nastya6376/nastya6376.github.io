@@ -10,8 +10,9 @@
   https://nastya6376.github.io/privacy.html.
 - Ошибки отправляются в GlitchTip/Sentry с окружением `ksyusha`.
 - Кнопка «Получить FCM-токен» и `CollegeMessagingService` для push-уведомлений.
-  Для полноценной работы FCM нужен зарегистрированный Android-пакет и
-  `google-services.json`; сейчас используется ручная инициализация `FirebaseOptions`.
+  Android-пакет `ru.nastya.collegejava` зарегистрирован в Firebase, `app/google-services.json`
+  добавлен, параметры `FirebaseOptions` заданы в `FirebasePushConfig`
+  (реальные `appId` и API key). Добавлен SHA-1 debug-ключа.
 - `minSdk = 24` (требование `firebase-messaging 26.0.3`).
 
 Сборка и тесты из этой папки:
