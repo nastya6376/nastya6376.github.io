@@ -9,7 +9,7 @@ import 'pages/push_notifications_page.dart';
 import 'services/auth_service.dart';
 import 'services/push_service.dart';
 import 'services/student_repository.dart';
-
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -24,11 +24,17 @@ Future<void> main() async {
       options.tracesSampleRate = 0.01;
       options.enableAutoSessionTracking = false;
     },
-    appRunner: () async {
+        appRunner: () async {
       try {
         await Firebase.initializeApp(
           options: DefaultFirebaseOptions.currentPlatform,
         );
+
+        // === OneSignal ===
+        OneSignal.initialize("YOUR_ONESIGNAL_APP_ID");
+        OneSignal.Notifications.requestPermission(true);
+        // =================
+
         runApp(
           CollegeApp(
             authService: FirebaseAuthService(),
